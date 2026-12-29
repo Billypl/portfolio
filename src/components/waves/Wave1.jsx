@@ -1,6 +1,6 @@
 import styles from './Waves.module.css'
 
-function Wave1({ color = "var(--black)", width = "100%", height = "auto" }) {
+function Wave1({ color = "var(--black)" }) {
     return (<>
         <div className={styles.waveContainer}>
             <svg 

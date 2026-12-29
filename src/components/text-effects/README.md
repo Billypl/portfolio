@@ -25,7 +25,7 @@ import { SlotMachine, Wave, Flip, BlurFade, SlideReplace, Typewriter }
 ## Razem z i18n
 
 ```jsx
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/useLanguage";
 import { BlurFade } from "./text-effects";
 
 function Hero() {

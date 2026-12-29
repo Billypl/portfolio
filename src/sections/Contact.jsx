@@ -1,6 +1,5 @@
 import styles from './Contact.module.css';
 import Section from '../components/Section';
-import GlowBorder from "../components/GlowingBorder";
 
 function Contact() {
     return (<>

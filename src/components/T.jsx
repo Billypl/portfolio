@@ -1,9 +1,9 @@
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/useLanguage";
 import styles from "./T.module.css";
-import { BlurFade, SlideReplace, Wave, Typewriter, SlotMachine, Flip } from "./text-effects";
+import { Wave } from "./text-effects";
 
 export function T({ tkey }) {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <Wave 

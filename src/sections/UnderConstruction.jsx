@@ -12,8 +12,6 @@
 //
 // Aby usunąć (gdy sekcja będzie gotowa): skasuj import i <UnderConstruction />.
 
-import React from "react";
-
 /* ─── Ikony jako inline SVG (zero zależności, nie trzeba FontAwesome) ─── */
 const Ico = {
   hammer: (p) => (
