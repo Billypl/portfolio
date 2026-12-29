@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import styles from "./BlurFade.module.css";
 
 /**
@@ -11,15 +10,9 @@ import styles from "./BlurFade.module.css";
  * @param {string}  [letterSpacing]   - docelowy letter-spacing (np. "0.1em"), domyślnie dziedziczy
  */
 export function BlurFade({ text, duration = 500, letterSpacing }) {
-  const [key, setKey] = useState(0);
-
-  useEffect(() => {
-    setKey((k) => k + 1);
-  }, [text]);
-
   return (
     <span
-      key={key}
+      key={text}
       className={styles.text}
       style={{
         animationDuration: `${duration}ms`,
