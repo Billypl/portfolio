@@ -236,7 +236,7 @@ export function Flip({ text, stagger = 50, duration = 350, mode = "fixed" }) {
     }
 
     setSlots(buildTransitionSlots(oldText, text, newRunId));
-  }, [text, stagger, duration, mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [text, stagger, duration, mode]);
 
   // ── Callbacki do aktualizacji stanu slotów ─────────────────────────────────
 

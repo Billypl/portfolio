@@ -1,4 +1,16 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
+
+/** The ghost keeps the old text until erasing ends, so it tells the phases apart. */
+function getPhase(text, display, ghostText) {
+  if (ghostText !== text) return "erasing";
+  return display === text ? "idle" : "typing";
+}
+
+function getStepDelay(mode, speed, length) {
+  return mode === "normalized"
+    ? Math.max(1, Math.round(speed / (length || 1)))
+    : speed;
+}
 
 /**
  * Typewriter
@@ -29,51 +41,29 @@ export function Typewriter({
   cursor = true,
 }) {
   const [display, setDisplay] = useState(text);
-  const [phase, setPhase] = useState("idle");
   const [ghostText, setGhostText] = useState(text);
-  const timersRef = useRef([]);
 
+  const phase = getPhase(text, display, ghostText);
+  const delay = phase === "erasing"
+    ? getStepDelay(mode, eraseSpeed, ghostText.length)
+    : getStepDelay(mode, typeSpeed, text.length);
+
+  // Each run performs one step; the state change schedules the next one.
   useEffect(() => {
-    timersRef.current.forEach(clearInterval);
-    timersRef.current = [];
+    if (phase === "idle") return;
 
-    setPhase("erasing");
-
-    const snapshot = display;
-
-    const eraseMs = mode === "normalized"
-      ? Math.max(1, Math.round(eraseSpeed / (snapshot.length || 1)))
-      : eraseSpeed;
-
-    const typeMs = mode === "normalized"
-      ? Math.max(1, Math.round(typeSpeed / (text.length || 1)))
-      : typeSpeed;
-
-    let i = snapshot.length;
-
-    const erase = setInterval(() => {
-      i--;
-      setDisplay(snapshot.slice(0, i));
-      if (i <= 0) {
-        clearInterval(erase);
-        setGhostText(text);
-        setPhase("typing");
-        let j = 0;
-        const type = setInterval(() => {
-          j++;
-          setDisplay(text.slice(0, j));
-          if (j >= text.length) {
-            clearInterval(type);
-            setPhase("idle");
-          }
-        }, typeMs);
-        timersRef.current.push(type);
+    const timer = setTimeout(() => {
+      if (phase === "typing") {
+        setDisplay(text.slice(0, display.length + 1));
+        return;
       }
-    }, eraseMs);
+      const remaining = display.slice(0, -1);
+      setDisplay(remaining);
+      if (remaining === "") setGhostText(text);
+    }, delay);
 
-    timersRef.current.push(erase);
-    return () => timersRef.current.forEach(clearInterval);
-  }, [text]);
+    return () => clearTimeout(timer);
+  }, [phase, display, text, delay]);
 
   return (
     <span style={{ position: "relative", display: "inline-block" }}>

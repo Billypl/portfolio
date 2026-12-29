@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import styles from './Navbar.module.css';
 import Logo from '../components/Logo';
-import { useLanguage }    from "../context/LanguageContext";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { T }              from "../components/T";
 
@@ -17,7 +16,6 @@ const links = [
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const { t } = useLanguage();
 
   return (
     <>

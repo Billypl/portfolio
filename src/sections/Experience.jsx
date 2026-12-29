@@ -3,7 +3,7 @@ import Section from '../components/Section';
 
 function Experience() {
     return (<>
-        <Section id="experience" 
+        <Section id="educationandwork" 
             className={styles.experience} 
             color={"var(--black)"}
             headerDesc="Wykszałcenie i praca"

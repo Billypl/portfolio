@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import styles from "./Wave.module.css";
 
 /**
@@ -10,17 +9,11 @@ import styles from "./Wave.module.css";
  * @param {number}  [duration=350] - czas trwania animacji jednej litery (ms)
  */
 export function Wave({ text, stagger = 45, duration = 350 }) {
-  const [key, setKey] = useState(0);
-
-  useEffect(() => {
-    setKey((k) => k + 1);
-  }, [text]);
-
   return (
-    <span>
+    <span key={text}>
       {text.split("").map((char, i) => (
         <span
-          key={`${key}-${i}`}
+          key={i}
           className={styles.char}
           style={{
             animationDelay: `${i * stagger}ms`,

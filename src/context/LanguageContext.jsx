@@ -1,7 +1,6 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { translations } from "../i18n/translations";
-
-const LanguageContext = createContext();
+import { LanguageContext } from "./useLanguage";
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
@@ -27,5 +26,3 @@ export function LanguageProvider({ children }) {
     </LanguageContext.Provider>
   );
 }
-
-export const useLanguage = () => useContext(LanguageContext);

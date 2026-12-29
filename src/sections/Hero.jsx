@@ -1,5 +1,5 @@
 import styles from './Hero.module.css'
-import myPicture from '../assets/myPicture.png'
+import myPicture from '../assets/myPicture.webp'
 import Button from '../components/Button';
 import Logo from '../components/Logo';
 import Section from '../components/Section';

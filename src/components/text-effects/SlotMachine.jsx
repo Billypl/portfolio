@@ -1,6 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+const randomChar = () => CHARS[Math.floor(Math.random() * CHARS.length)];
+
+const scramble = (text) =>
+  text.split("").map((char) => (char === " " ? " " : randomChar()));
+
+const replaceAt = (chars, index, char) =>
+  chars.map((current, i) => (i === index ? char : current));
 
 /**
  * SlotMachine
@@ -12,52 +20,31 @@ const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
  * @param {number}  [interval=40] - ms między każdym przemieszaniem (ms)
  * @param {number}  [stagger=15]  - dodatkowe opóźnienie per litera (ms)
  */
-export function SlotMachine({ text, steps = 8, interval = 40, stagger = 15 }) {
-  const [chars, setChars] = useState(() => text.split(""));
-  const timersRef = useRef([]);
+export function SlotMachine({ text, ...options }) {
+  // The key remounts the reel, so every text change starts a fresh spin.
+  return <Reel key={text} text={text} {...options} />;
+}
+
+function Reel({ text, steps = 8, interval = 40, stagger = 15 }) {
+  const [chars, setChars] = useState(() => scramble(text));
 
   useEffect(() => {
-    timersRef.current.forEach(clearInterval);
-    timersRef.current = [];
-
-    const result = text.split("").map(() => CHARS[Math.floor(Math.random() * CHARS.length)]);
-    setChars([...result]);
-
-    text.split("").forEach((targetChar, i) => {
-      if (targetChar === " ") {
-        setChars((prev) => {
-          const next = [...prev];
-          next[i] = " ";
-          return next;
-        });
-        return;
-      }
+    const timers = text.split("").map((targetChar, i) => {
+      if (targetChar === " ") return null;
 
       let count = 0;
-      const maxSteps = steps + i;
-      const id = setInterval(() => {
+      const timer = setInterval(() => {
         count++;
-        if (count >= maxSteps) {
-          clearInterval(id);
-          setChars((prev) => {
-            const next = [...prev];
-            next[i] = targetChar;
-            return next;
-          });
-        } else {
-          setChars((prev) => {
-            const next = [...prev];
-            next[i] = CHARS[Math.floor(Math.random() * CHARS.length)];
-            return next;
-          });
-        }
+        const isDone = count >= steps + i;
+        if (isDone) clearInterval(timer);
+        const nextChar = isDone ? targetChar : randomChar();
+        setChars((prev) => replaceAt(prev, i, nextChar));
       }, interval + i * stagger);
-
-      timersRef.current.push(id);
+      return timer;
     });
 
-    return () => timersRef.current.forEach(clearInterval);
-  }, [text]);
+    return () => timers.forEach(clearInterval);
+  }, [text, steps, interval, stagger]);
 
   return (
     <span>

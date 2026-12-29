@@ -11,14 +11,10 @@ import styles from "./SlideReplace.module.css";
  */
 export function SlideReplace({ text, duration = 280 }) {
   const [displayed, setDisplayed] = useState(text);
-  const [incoming, setIncoming] = useState(null);
+  const incoming = text === displayed ? null : text;
 
   useEffect(() => {
-    setIncoming(text);
-    const timer = setTimeout(() => {
-      setDisplayed(text);
-      setIncoming(null);
-    }, duration);
+    const timer = setTimeout(() => setDisplayed(text), duration);
     return () => clearTimeout(timer);
   }, [text, duration]);
 
